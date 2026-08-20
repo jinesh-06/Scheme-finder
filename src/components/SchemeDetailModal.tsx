@@ -96,7 +96,8 @@ export const SchemeDetailModal: React.FC<SchemeDetailModalProps> = ({
         }),
       });
       const data = await res.json();
-      setAiAnswer(data.reply || (language === 'hi' ? 'कोई उत्तर नहीं मिला।' : 'No response received.'));
+      const replyText = data.data?.reply || data.reply;
+      setAiAnswer(replyText || (language === 'hi' ? 'कोई उत्तर नहीं मिला।' : 'No response received.'));
     } catch (err) {
       console.error(err);
       setAiAnswer(language === 'hi' ? 'उत्तर प्राप्त करने में त्रुटि हुई।' : 'Error retrieving AI answer.');

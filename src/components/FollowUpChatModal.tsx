@@ -204,12 +204,13 @@ export const FollowUpChatModal: React.FC<FollowUpChatModalProps> = ({
       });
 
       const data = await res.json();
+      const payload = data.data || data;
       const aiReply: Message = {
         id: (Date.now() + 1).toString(),
         sender: 'ai',
-        text: data.reply || (language === 'hi' ? 'उत्तर प्राप्त नहीं हुआ।' : 'Could not retrieve answer.'),
+        text: payload.reply || (language === 'hi' ? 'उत्तर प्राप्त नहीं हुआ।' : 'Could not retrieve answer.'),
         timestamp: new Date(),
-        citedCodes: data.citedSchemeCodes,
+        citedCodes: payload.citedSchemeCodes,
       };
 
       setMessages(prev => [...prev, aiReply]);
