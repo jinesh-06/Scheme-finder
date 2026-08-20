@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, Activity, Database, CheckCircle2, Search, Globe, ShieldCheck, RefreshCw } from 'lucide-react';
 import { AdminStats, Language } from '../types';
+import { getApiUrl } from '../utils/apiConfig';
 
 interface AdminDashboardModalProps {
   isOpen: boolean;
@@ -19,7 +20,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   useEffect(() => {
     if (isOpen) {
       setLoading(true);
-      fetch('/api/admin/stats')
+      fetch(getApiUrl('/api/admin/stats'))
         .then(res => res.json())
         .then(data => {
           if (data.success && data.data) {

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { getApiUrl } from '../utils/apiConfig';
 import {
   X,
   Send,
@@ -190,7 +191,7 @@ export const FollowUpChatModal: React.FC<FollowUpChatModalProps> = ({
     setIsLoading(true);
 
     try {
-      const res = await fetch('/api/chat-scheme', {
+      const res = await fetch(getApiUrl('/api/chat-scheme'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

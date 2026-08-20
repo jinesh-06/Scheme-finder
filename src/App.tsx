@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { getApiUrl } from './utils/apiConfig';
 import {
   Sparkles,
   Filter,
@@ -166,7 +167,7 @@ export function App() {
       const deterministicResults = rankAllSchemesForProfile(SCHEMES_DATABASE, submittedProfile);
       setResults(deterministicResults);
 
-      const response = await fetch('/api/evaluate-profile', {
+      const response = await fetch(getApiUrl('/api/evaluate-profile'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ profile: submittedProfile, language }),

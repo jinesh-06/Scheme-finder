@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { getApiUrl } from '../utils/apiConfig';
 import {
   X,
   Building2,
@@ -84,7 +85,7 @@ export const SchemeDetailModal: React.FC<SchemeDetailModalProps> = ({
 
     setIsAiLoading(true);
     try {
-      const res = await fetch('/api/chat-scheme', {
+      const res = await fetch(getApiUrl('/api/chat-scheme'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
