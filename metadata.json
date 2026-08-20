@@ -1,0 +1,6 @@
+{
+  "name": "Scheme Finder",
+  "description": "Helps Indian citizens discover government welfare schemes they are eligible for in plain language across 10 major Indian languages plus English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
